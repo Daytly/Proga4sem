@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Список трат на комплектующие</h1>
+
+<form method="post">
+    <label>Устройства:</label>
+    <input type="text" name="device" required>
+    <label>Стоимость:</label>
+    <input type="number" name="price" step="0.01" min="0.01" required>
+    <button type="submit">Добавить</button>
+</form>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Устройство</th>
+        <th>Стоимость</th>
+        <th>Действия</th>
+    </tr>
+    {% for e in expenses %}
+    <tr>
+        <td>{{ e.id }}</td>
+        <td>{{ e.device }}</td>
+        <td>{{ "%.2f"|format(e.price) }}</td>
+        <td>
+            <a href="{{ url_for('edit', expense_id=e.id) }}">Изменить</a>
+            <form action="{{ url_for('delete', expense_id=e.id) }}" method="post" style="display:inline;">
+                <button type="submit" onclick="return confirm('Удалить запись?');">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p><strong>Сумма:</strong> {{ "%.2f"|format(total) }}</p>
+{% endblock %}

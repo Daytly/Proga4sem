@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Редактировать запись #{{ expense.id }}</h1>
+
+<form method="post">
+    <label>Устройство:</label>
+    <input type="text" name="device" value="{{ expense.device }}" required>
+    <label>Стоимость:</label>
+    <input type="number" name="price" step="0.01" min="0.01" value="{{ "%.2f"|format(expense.price) }}" required>
+    <button type="submit">Сохранить</button>
+    <a href="{{ url_for('index') }}">Отмена</a>
+</form>
+{% endblock %}
